@@ -8,6 +8,7 @@ import {
 } from '@dhis2/ui'
 import React from 'react'
 import { AuthScheme, RouteAuthConfig } from '../../types/RouteInfo'
+import NameValuePairsAdmin from './NameValuePairsAdmin'
 
 type RouteAuthAdminProps = {
     authConfig: Partial<RouteAuthConfig>
@@ -18,9 +19,15 @@ const RouteAuthAdmin: React.FC<RouteAuthAdminProps> = ({
     authConfig = {} as Partial<RouteAuthConfig>,
     updateAuthConfig,
 }) => {
+    const { serverVersion } = useConfig()
+    const { minor = 0, patch = 0 } = serverVersion ?? {}
+
     const { type } = authConfig
-    const config = useConfig()
-    const oauthSupported = config?.serverVersion?.minor >= 42
+    const headerAndQueryAuthSupported =
+        minor >= 42 ||
+        (minor === 41 && patch >= 4) ||
+        (minor === 40 && patch >= 7)
+    const oauthSupported = minor >= 42
 
     return (
         <>
@@ -51,6 +58,18 @@ const RouteAuthAdmin: React.FC<RouteAuthAdminProps> = ({
                     label="API Token"
                     value="api-token"
                 ></SingleSelectOption>
+                {headerAndQueryAuthSupported && (
+                    <SingleSelectOption
+                        label="API Headers"
+                        value="api-headers"
+                    />
+                )}
+                {headerAndQueryAuthSupported && (
+                    <SingleSelectOption
+                        label="API Query Parameters"
+                        value="api-query-params"
+                    />
+                )}
                 {oauthSupported && (
                     <SingleSelectOption
                         label="OAuth2 Client Credentials"
@@ -95,6 +114,36 @@ const RouteAuthAdmin: React.FC<RouteAuthAdminProps> = ({
                         label={i18n.t('Token')}
                     />
                 </>
+            )}
+            {type === 'api-headers' && (
+                <NameValuePairsAdmin
+                    label={i18n.t('Authentication headers')}
+                    helpText={i18n.t(
+                        'Authentication headers sent to the upstream'
+                    )}
+                    nameLabel={i18n.t('Header name')}
+                    valueLabel={i18n.t('Header value')}
+                    maskValues
+                    nameValuePairs={authConfig.headers}
+                    setNameValuePairs={(headers) =>
+                        updateAuthConfig({ headers })
+                    }
+                />
+            )}
+            {type === 'api-query-params' && (
+                <NameValuePairsAdmin
+                    label={i18n.t('Authentication query parameters')}
+                    helpText={i18n.t(
+                        'Authentication query parameters sent to the upstream'
+                    )}
+                    nameLabel={i18n.t('Parameter name')}
+                    valueLabel={i18n.t('Parameter value')}
+                    maskValues
+                    nameValuePairs={authConfig.queryParams}
+                    setNameValuePairs={(queryParams) =>
+                        updateAuthConfig({ queryParams })
+                    }
+                />
             )}
             {type === 'oauth2-client-credentials' && (
                 <>

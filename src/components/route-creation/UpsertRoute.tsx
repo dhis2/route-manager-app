@@ -21,7 +21,7 @@ import {
     WrapQueryResponseSingle,
 } from '../../types/RouteInfo'
 import AuthoritiesSelect from './AuthoritiesSelect'
-import CustomHeadersAdmin from './CustomHeadersAdmin'
+import NameValuePairsAdmin from './NameValuePairsAdmin'
 import RouteAuthAdmin from './RouteAuthAdmin'
 import styles from './UpsertRoute.module.css'
 import { routeDestinationUrl } from './Validators'
@@ -330,9 +330,15 @@ const UpsertRoute = () => {
                                         }
                                     />
 
-                                    <CustomHeadersAdmin
-                                        headers={values?.headers}
-                                        setHeaders={(headers) => {
+                                    <NameValuePairsAdmin
+                                        nameValuePairs={values?.headers}
+                                        label={i18n.t('Headers')}
+                                        helpText={i18n.t(
+                                            'Static headers to add to the route'
+                                        )}
+                                        nameLabel={i18n.t('Header name')}
+                                        valueLabel={i18n.t('Header value')}
+                                        setNameValuePairs={(headers) => {
                                             form.change('headers', headers)
                                         }}
                                     />

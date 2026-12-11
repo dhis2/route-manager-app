@@ -544,7 +544,7 @@ describe('testing routes', () => {
 })
 
 describe('authentication display', () => {
-    // Checks the display in the Datatablecell. Tests for auth variations (none, basic, api key, oauth - new authentications can be added here)
+    // Checks the display in the Datatablecell. Tests for auth variations (none, basic, api key, api headers, api query params, oauth - new authentications can be added here)
     const authTestCases = [
         {
             name: 'http-basic with username',
@@ -557,6 +557,18 @@ describe('authentication display', () => {
             auth: { type: 'api-token' },
             expectedType: 'api-token',
             expectedDetails: [],
+        },
+        {
+            name: 'api-headers with name and value',
+            auth: { type: 'api-headers', name: 'foo', value: 'bar' },
+            expectedType: 'api-headers',
+            expectedDetails: ['name:foo', 'value:bar'],
+        },
+        {
+            name: 'api-query-params with name and value',
+            auth: { type: 'api-query-params', name: 'foo', value: 'bar' },
+            expectedType: 'api-query-params',
+            expectedDetails: ['name:foo', 'value:bar'],
         },
         {
             name: 'oauth2-client-credentials with clientId and tokenUri',

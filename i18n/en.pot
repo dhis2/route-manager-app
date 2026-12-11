@@ -5,8 +5,44 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-03-13T10:26:42.396Z\n"
-"PO-Revision-Date: 2026-03-13T10:26:42.396Z\n"
+"POT-Creation-Date: 2026-12-11T14:59:58.254Z\n"
+"PO-Revision-Date: 2026-12-11T14:59:58.255Z\n"
+
+msgid "Failed to invoke route: {{error}}"
+msgstr "Failed to invoke route: {{error}}"
+
+msgid "Route invoked successfully"
+msgstr "Route invoked successfully"
+
+msgid "Test Route"
+msgstr "Test Route"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Route code"
+msgstr "Route code"
+
+msgid "Route Name"
+msgstr "Route Name"
+
+msgid "Route URL"
+msgstr "Route URL"
+
+msgid "Wildcard path"
+msgstr "Wildcard path"
+
+msgid "Query Params"
+msgstr "Query Params"
+
+msgid "Body of request"
+msgstr "Body of request"
+
+msgid "Body to pass to route"
+msgstr "Body to pass to route"
+
+msgid "Use valid {{type}} for this field"
+msgstr "Use valid {{type}} for this field"
 
 msgid "Authorities"
 msgstr "Authorities"
@@ -23,20 +59,8 @@ msgstr "Clear"
 msgid "No authority found"
 msgstr "No authority found"
 
-msgid "Headers"
-msgstr "Headers"
-
-msgid "Static headers to add to the route"
-msgstr "Static headers to add to the route"
-
-msgid "Header name"
-msgstr "Header name"
-
-msgid "Header value"
-msgstr "Header value"
-
-msgid "Remove Header"
-msgstr "Remove Header"
+msgid "Remove Entry"
+msgstr "Remove Entry"
 
 msgid "Add"
 msgstr "Add"
@@ -52,6 +76,30 @@ msgstr "Password"
 
 msgid "Token"
 msgstr "Token"
+
+msgid "Authentication headers"
+msgstr "Authentication headers"
+
+msgid "Authentication headers sent to the upstream"
+msgstr "Authentication headers sent to the upstream"
+
+msgid "Header name"
+msgstr "Header name"
+
+msgid "Header value"
+msgstr "Header value"
+
+msgid "Authentication query parameters"
+msgstr "Authentication query parameters"
+
+msgid "Authentication query parameters sent to the upstream"
+msgstr "Authentication query parameters sent to the upstream"
+
+msgid "Parameter name"
+msgstr "Parameter name"
+
+msgid "Parameter value"
+msgstr "Parameter value"
 
 msgid "Client ID"
 msgstr "Client ID"
@@ -84,17 +132,11 @@ msgstr ""
 msgid "e.g. my-route"
 msgstr "e.g. my-route"
 
-msgid "Route code"
-msgstr "Route code"
-
 msgid "A unique, human-readable name for the route"
 msgstr "A unique, human-readable name for the route"
 
 msgid "e.g. My Route"
 msgstr "e.g. My Route"
-
-msgid "Route Name"
-msgstr "Route Name"
 
 msgid "e.g. https://postman-echo.com/get"
 msgstr "e.g. https://postman-echo.com/get"
@@ -102,11 +144,14 @@ msgstr "e.g. https://postman-echo.com/get"
 msgid "URL for route destination"
 msgstr "URL for route destination"
 
+msgid "Headers"
+msgstr "Headers"
+
+msgid "Static headers to add to the route"
+msgstr "Static headers to add to the route"
+
 msgid "Save Route"
 msgstr "Save Route"
-
-msgid "Cancel"
-msgstr "Cancel"
 
 msgid ""
 "Enter a valid URL, for example http://localhost:5000/path or "
@@ -174,30 +219,3 @@ msgstr "Test route"
 
 msgid "Edit route"
 msgstr "Edit route"
-
-msgid "Failed to invoke route: {{error}}"
-msgstr "Failed to invoke route: {{error}}"
-
-msgid "Route invoked successfully"
-msgstr "Route invoked successfully"
-
-msgid "Test Route"
-msgstr "Test Route"
-
-msgid "Route URL"
-msgstr "Route URL"
-
-msgid "Wildcard path"
-msgstr "Wildcard path"
-
-msgid "Query Params"
-msgstr "Query Params"
-
-msgid "Body of request"
-msgstr "Body of request"
-
-msgid "Body to pass to route"
-msgstr "Body to pass to route"
-
-msgid "Use valid {{type}} for this field"
-msgstr "Use valid {{type}} for this field"
