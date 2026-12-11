@@ -1,6 +1,8 @@
 export type AuthScheme =
     | 'http-basic'
     | 'api-token'
+    | 'api-headers'
+    | 'api-query-params'
     | 'oauth2-client-credentials'
 
 export type RouteAuthConfig =
@@ -10,6 +12,8 @@ export type RouteAuthConfig =
           password: string
       }
     | { type: 'api-token'; token: string }
+    | { type: 'api-headers'; headers: nameValuePairs }
+    | { type: 'api-query-params'; queryParams: nameValuePairs }
     | {
           type: 'oauth2-client-credentials'
           clientId: string
@@ -17,7 +21,7 @@ export type RouteAuthConfig =
           tokenUri: string
       }
 
-export type CustomHeaders = {
+export type nameValuePairs = {
     [key in string]: string
 }
 
@@ -29,7 +33,7 @@ export type ApiRouteData = {
     disabled: boolean
     auth?: RouteAuthConfig
     authorities?: string[]
-    headers?: CustomHeaders
+    headers?: nameValuePairs
 }
 
 export type ApiRouteCreationPayload = Omit<ApiRouteData, 'id'> & {
