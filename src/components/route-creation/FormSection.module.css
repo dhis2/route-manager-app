@@ -1,0 +1,23 @@
+.section {
+    padding: var(--spacers-dp16) 0 0;
+}
+
+.section + .section {
+    border-top: 1px solid var(--colors-grey300);
+}
+
+.title {
+    margin: 0 0 var(--spacers-dp8);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--colors-grey900);
+}
+
+.description {
+    margin: 0 0 var(--spacers-dp12);
+    font-size: 13px;
+    line-height: 17px;
+    color: var(--colors-grey700);
+    max-width: 600px;
+}

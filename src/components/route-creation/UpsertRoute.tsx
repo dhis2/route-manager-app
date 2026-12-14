@@ -21,6 +21,7 @@ import {
     WrapQueryResponseSingle,
 } from '../../types/RouteInfo'
 import AuthoritiesSelect from './AuthoritiesSelect'
+import FormSection from './FormSection'
 import NameValuePairsAdmin from './NameValuePairsAdmin'
 import RouteAuthAdmin from './RouteAuthAdmin'
 import styles from './UpsertRoute.module.css'
@@ -228,120 +229,150 @@ const UpsertRoute = () => {
                                     .
                                 </p>
                                 <div className={classes.formContainer}>
-                                    <ReactFinalForm.Field
-                                        component={InputFieldFF}
-                                        dataTest="input-code"
-                                        className="form-field"
-                                        required
-                                        validate={hasValue}
-                                        name="code"
-                                        onBlur={({ value }) => {
-                                            if (!values?.name) {
-                                                form.change('name', value)
-                                            }
-                                        }}
-                                        helpText={i18n.t(
-                                            'A unique code for the route, which can be used as the URL segment to run the route, e.g. /api/routes/my-route/run'
-                                        )}
-                                        placeholder={i18n.t('e.g. my-route')}
-                                        label={i18n.t('Route code')}
-                                    />
+                                    <FormSection
+                                        title={i18n.t('Route details')}
+                                        dataTest="section-details"
+                                    >
+                                        <ReactFinalForm.Field
+                                            component={InputFieldFF}
+                                            dataTest="input-code"
+                                            className="form-field"
+                                            required
+                                            validate={hasValue}
+                                            name="code"
+                                            onBlur={({ value }) => {
+                                                if (!values?.name) {
+                                                    form.change('name', value)
+                                                }
+                                            }}
+                                            helpText={i18n.t(
+                                                'A unique code for the route, which can be used as the URL segment to run the route, e.g. /api/routes/my-route/run'
+                                            )}
+                                            placeholder={i18n.t(
+                                                'e.g. my-route'
+                                            )}
+                                            label={i18n.t('Route code')}
+                                        />
 
-                                    <ReactFinalForm.Field
-                                        component={InputFieldFF}
-                                        className="form-field"
-                                        required
-                                        validate={hasValue}
-                                        dataTest="input-name"
-                                        name="name"
-                                        helpText={i18n.t(
-                                            'A unique, human-readable name for the route'
-                                        )}
-                                        placeholder={i18n.t('e.g. My Route')}
-                                        label={i18n.t('Route Name')}
-                                    />
+                                        <ReactFinalForm.Field
+                                            component={InputFieldFF}
+                                            className="form-field"
+                                            required
+                                            validate={hasValue}
+                                            dataTest="input-name"
+                                            name="name"
+                                            helpText={i18n.t(
+                                                'A unique, human-readable name for the route'
+                                            )}
+                                            placeholder={i18n.t(
+                                                'e.g. My Route'
+                                            )}
+                                            label={i18n.t('Route Name')}
+                                        />
 
-                                    <ReactFinalForm.Field
-                                        component={InputFieldFF}
-                                        required
-                                        dataTest="input-url"
-                                        className="form-field"
-                                        validate={composeValidators(
-                                            hasValue,
-                                            routeDestinationUrl
+                                        <ReactFinalForm.Field
+                                            component={InputFieldFF}
+                                            required
+                                            dataTest="input-url"
+                                            className="form-field"
+                                            validate={composeValidators(
+                                                hasValue,
+                                                routeDestinationUrl
+                                            )}
+                                            name="url"
+                                            initialValue={route?.url}
+                                            placeholder={i18n.t(
+                                                'e.g. https://postman-echo.com/get',
+                                                {
+                                                    nsSeparator: '-:-',
+                                                }
+                                            )}
+                                            label={i18n.t(
+                                                'URL for route destination'
+                                            )}
+                                        />
+                                    </FormSection>
+                                    <FormSection
+                                        title={i18n.t('Authentication')}
+                                        description={i18n.t(
+                                            'How DHIS2 authenticates with the upstream service'
                                         )}
-                                        name="url"
-                                        initialValue={route?.url}
-                                        placeholder={i18n.t(
-                                            'e.g. https://postman-echo.com/get',
-                                            {
-                                                nsSeparator: '-:-',
-                                            }
-                                        )}
-                                        label={i18n.t(
-                                            'URL for route destination'
-                                        )}
-                                    />
-                                    <ReactFinalForm.Field
-                                        name="auth"
-                                        render={() => {
-                                            return (
-                                                <RouteAuthAdmin
-                                                    authConfig={values?.auth}
-                                                    updateAuthConfig={(
-                                                        update
-                                                    ) => {
-                                                        if (
-                                                            update?.type &&
-                                                            update.type !=
-                                                                values.auth
-                                                                    ?.type
-                                                        ) {
-                                                            // resetting when changing auth type
-                                                            form.change(
-                                                                'auth',
-                                                                update
-                                                            )
-                                                        } else {
-                                                            form.change(
-                                                                'auth',
-                                                                {
-                                                                    ...values.auth,
-                                                                    ...update,
-                                                                }
-                                                            )
+                                        dataTest="section-authentication"
+                                    >
+                                        <ReactFinalForm.Field
+                                            name="auth"
+                                            render={() => {
+                                                return (
+                                                    <RouteAuthAdmin
+                                                        authConfig={
+                                                            values?.auth
                                                         }
-                                                    }}
-                                                />
-                                            )
-                                        }}
-                                    ></ReactFinalForm.Field>
-
-                                    <AuthoritiesSelect
-                                        authorities={allAuthorities}
-                                        selectedAuthorities={
-                                            values?.authorities
-                                        }
-                                        onSelect={(authorities) =>
-                                            form.change(
-                                                'authorities',
-                                                authorities
-                                            )
-                                        }
-                                    />
-
-                                    <NameValuePairsAdmin
-                                        nameValuePairs={values?.headers}
-                                        label={i18n.t('Headers')}
-                                        helpText={i18n.t(
-                                            'Static headers to add to the route'
+                                                        updateAuthConfig={(
+                                                            update
+                                                        ) => {
+                                                            if (
+                                                                update?.type &&
+                                                                update.type !=
+                                                                    values.auth
+                                                                        ?.type
+                                                            ) {
+                                                                // resetting when changing auth type
+                                                                form.change(
+                                                                    'auth',
+                                                                    update
+                                                                )
+                                                            } else {
+                                                                form.change(
+                                                                    'auth',
+                                                                    {
+                                                                        ...values.auth,
+                                                                        ...update,
+                                                                    }
+                                                                )
+                                                            }
+                                                        }}
+                                                    />
+                                                )
+                                            }}
+                                        ></ReactFinalForm.Field>
+                                    </FormSection>
+                                    <FormSection
+                                        title={i18n.t('Access')}
+                                        dataTest="section-access"
+                                    >
+                                        <AuthoritiesSelect
+                                            authorities={allAuthorities}
+                                            selectedAuthorities={
+                                                values?.authorities
+                                            }
+                                            onSelect={(authorities) =>
+                                                form.change(
+                                                    'authorities',
+                                                    authorities
+                                                )
+                                            }
+                                        />
+                                    </FormSection>
+                                    <FormSection
+                                        title={i18n.t('Request headers')}
+                                        description={i18n.t(
+                                            'Static headers added to every request sent to the upstream. Use the Authentication section for credentials.'
                                         )}
-                                        nameLabel={i18n.t('Header name')}
-                                        valueLabel={i18n.t('Header value')}
-                                        setNameValuePairs={(headers) => {
-                                            form.change('headers', headers)
-                                        }}
-                                    />
+                                        dataTest="section-headers"
+                                    >
+                                        <NameValuePairsAdmin
+                                            dataTest="route-headers"
+                                            nameValuePairs={values?.headers}
+                                            nameLabel={i18n.t('Header name')}
+                                            valueLabel={i18n.t('Header value')}
+                                            emptyText={i18n.t(
+                                                'No request headers'
+                                            )}
+                                            setNameValuePairs={(headers) => {
+                                                form.change('headers', headers)
+                                            }}
+                                        />
+                                    </FormSection>
                                 </div>
                                 <ButtonStrip className="form-field">
                                     <Button

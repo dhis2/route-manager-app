@@ -1,9 +1,8 @@
 import {
-    Box,
     Button,
     Field,
     IconDelete16,
-    InputField,
+    Input,
     Table,
     TableBody,
     TableCell,
@@ -11,20 +10,23 @@ import {
     TableHead,
     TableRow,
 } from '@dhis2/ui'
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import i18n from '../../locales'
 import { nameValuePairs } from '../../types/RouteInfo'
 import styles from './NameValuePairsAdmin.module.css'
 
 type nameValuePairsProps = {
-    label: string
+    label?: string
     nameValuePairs: nameValuePairs
     helpText?: string
-    nameLabel?: string
-    valueLabel?: string
+    nameLabel: string
+    valueLabel: string
+    emptyText?: string
     maskValues?: boolean
+    dataTest?: string
     setNameValuePairs: (NameValuePairs) => void
 }
+
 const NameValuePairsAdmin = (props: nameValuePairsProps) => {
     const {
         label,
@@ -32,95 +34,131 @@ const NameValuePairsAdmin = (props: nameValuePairsProps) => {
         helpText,
         nameLabel,
         valueLabel,
+        emptyText,
         maskValues = false,
+        dataTest = 'name-value-pairs',
         setNameValuePairs,
     } = props
-    const [nameToAdd, setNameToAdd] = useState<string>()
-    const [valueToAdd, setValueToAdd] = useState<string>()
-    const inputRef = useRef(null)
+    const [nameToAdd, setNameToAdd] = useState<string>('')
+    const [valueToAdd, setValueToAdd] = useState<string>('')
+
+    const names = Object.keys(nameValuePairs)
+    const isUpdate = !!nameToAdd && names.includes(nameToAdd)
+    const canAdd = !!nameToAdd && !!valueToAdd
 
     const addNameValue = () => {
+        if (!canAdd) {
+            return
+        }
+        setNameValuePairs({ ...nameValuePairs, [nameToAdd]: valueToAdd })
         setNameToAdd('')
         setValueToAdd('')
-        setNameValuePairs({ ...nameValuePairs, [nameToAdd]: valueToAdd })
     }
 
-    const removeNameValue = (name) => {
+    const removeNameValue = (name: string) => {
         const newNameValuePairs = { ...nameValuePairs }
         delete newNameValuePairs[name]
         setNameValuePairs(newNameValuePairs)
     }
+
+    // Enter in either input adds the pair instead of submitting the route form
+    const onKeyDown = (_, event: React.KeyboardEvent) => {
+        if (event.key === 'Enter') {
+            event.preventDefault()
+            addNameValue()
+        }
+    }
+
     return (
-        <Box width="400px">
-            <Field label={label} helpText={helpText} className="form-field">
+        <Field
+            label={label}
+            helpText={helpText}
+            className="form-field"
+            dataTest={dataTest}
+        >
+            {names.length > 0 ? (
                 <Table
-                    dataTest="table-custom-headers"
+                    dataTest={`${dataTest}-table`}
                     className={styles.nameValueTable}
+                    suppressZebraStriping
                 >
-                    {Object.keys(nameValuePairs)?.length > 0 && (
-                        <TableHead>
-                            <TableRow>
-                                <TableCellHead>{nameLabel}</TableCellHead>
-                                <TableCellHead>{valueLabel}</TableCellHead>
-                            </TableRow>
-                        </TableHead>
-                    )}
+                    <TableHead>
+                        <TableRow>
+                            <TableCellHead dense>{nameLabel}</TableCellHead>
+                            <TableCellHead dense>{valueLabel}</TableCellHead>
+                            <TableCellHead dense>
+                                <span className={styles.visuallyHidden}>
+                                    {i18n.t('Actions')}
+                                </span>
+                            </TableCellHead>
+                        </TableRow>
+                    </TableHead>
                     <TableBody>
-                        {Object.keys(nameValuePairs).map((name) => {
-                            return (
-                                <TableRow key={name}>
-                                    <TableCell>{name}</TableCell>
-                                    <TableCell>
-                                        {maskValues
-                                            ? '••••••••'
-                                            : nameValuePairs[name]}
-                                    </TableCell>
-                                    <TableCell>
-                                        <Button
-                                            title={i18n.t('Remove Entry')}
-                                            aria-label={i18n.t('Remove Entry')}
-                                            icon={<IconDelete16 />}
-                                            onClick={() =>
-                                                removeNameValue(name)
-                                            }
-                                        ></Button>
-                                    </TableCell>
-                                </TableRow>
-                            )
-                        })}
+                        {names.map((name) => (
+                            <TableRow key={name}>
+                                <TableCell dense className={styles.nameCell}>
+                                    {name}
+                                </TableCell>
+                                <TableCell dense>
+                                    {maskValues
+                                        ? '••••••••'
+                                        : nameValuePairs[name]}
+                                </TableCell>
+                                <TableCell dense className={styles.actionCell}>
+                                    <Button
+                                        small
+                                        secondary
+                                        title={i18n.t('Remove {{name}}', {
+                                            name,
+                                        })}
+                                        aria-label={i18n.t('Remove {{name}}', {
+                                            name,
+                                        })}
+                                        icon={<IconDelete16 />}
+                                        onClick={() => removeNameValue(name)}
+                                    />
+                                </TableCell>
+                            </TableRow>
+                        ))}
                     </TableBody>
                 </Table>
+            ) : (
+                emptyText && <p className={styles.emptyText}>{emptyText}</p>
+            )}
 
-                <div className={styles.addNameValuePair}>
-                    <div>
-                        <InputField
-                            value={nameToAdd}
-                            onChange={({ value }) => setNameToAdd(value)}
-                            placeholder={nameLabel}
-                            ref={inputRef}
-                        />
-                    </div>
-                    <div>
-                        <InputField
-                            value={valueToAdd}
-                            onChange={({ value }) => setValueToAdd(value)}
-                            type={maskValues ? 'password' : 'text'}
-                            placeholder={valueLabel}
-                        />
-                    </div>
-                    <div>
-                        <Button
-                            type="button"
-                            large
-                            disabled={!nameToAdd || !valueToAdd}
-                            onClick={addNameValue}
-                        >
-                            {i18n.t('Add')}
-                        </Button>
-                    </div>
-                </div>
-            </Field>
-        </Box>
+            <div className={styles.addNameValuePair}>
+                <label>
+                    <span className={styles.visuallyHidden}>{nameLabel}</span>
+                    <Input
+                        value={nameToAdd}
+                        onChange={({ value }) => setNameToAdd(value)}
+                        onKeyDown={onKeyDown}
+                        placeholder={nameLabel}
+                        dataTest={`${dataTest}-name`}
+                    />
+                </label>
+                <label>
+                    <span className={styles.visuallyHidden}>{valueLabel}</span>
+                    <Input
+                        value={valueToAdd}
+                        onChange={({ value }) => setValueToAdd(value)}
+                        onKeyDown={onKeyDown}
+                        type={maskValues ? 'password' : 'text'}
+                        autoComplete={maskValues ? 'off' : undefined}
+                        placeholder={valueLabel}
+                        dataTest={`${dataTest}-value`}
+                    />
+                </label>
+                <Button
+                    type="button"
+                    disabled={!canAdd}
+                    onClick={addNameValue}
+                    dataTest={`${dataTest}-add`}
+                >
+                    {isUpdate ? i18n.t('Update') : i18n.t('Add')}
+                </Button>
+            </div>
+        </Field>
     )
 }
 
