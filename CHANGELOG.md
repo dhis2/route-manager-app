@@ -1,3 +1,11 @@
+# [100.9.0](https://github.com/dhis2/route-manager-app/compare/v100.8.2...v100.9.0) (2026-12-14)
+
+
+### Features
+
+* add header and query param auth schemes ([c31952b](https://github.com/dhis2/route-manager-app/commit/c31952b9130aedc753f2a4f516ea334f827209ba))
+* declutter route form ([67a8907](https://github.com/dhis2/route-manager-app/commit/67a89076d056f844349554c9a251805bff8e6331))
+
 ## [100.8.2](https://github.com/dhis2/route-manager-app/compare/v100.8.1...v100.8.2) (2026-10-07)
 
 
