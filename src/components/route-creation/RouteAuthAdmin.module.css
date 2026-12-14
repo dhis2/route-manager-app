@@ -1,0 +1,14 @@
+/* Fields that belong to the chosen scheme, indented under the select */
+.schemeFields {
+    border-left: 2px solid var(--colors-grey300);
+    padding-left: var(--spacers-dp16);
+    margin-bottom: var(--spacers-dp16);
+}
+
+.schemeFields :global(.form-field) {
+    width: 382px;
+}
+
+.schemeFields > :global(.form-field):last-child {
+    margin-bottom: 0;
+}

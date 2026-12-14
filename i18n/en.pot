@@ -5,8 +5,44 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-03-13T10:26:42.396Z\n"
-"PO-Revision-Date: 2026-03-13T10:26:42.396Z\n"
+"POT-Creation-Date: 2026-12-14T07:34:41.444Z\n"
+"PO-Revision-Date: 2026-12-14T07:34:41.444Z\n"
+
+msgid "Failed to invoke route: {{error}}"
+msgstr "Failed to invoke route: {{error}}"
+
+msgid "Route invoked successfully"
+msgstr "Route invoked successfully"
+
+msgid "Test Route"
+msgstr "Test Route"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Route code"
+msgstr "Route code"
+
+msgid "Route Name"
+msgstr "Route Name"
+
+msgid "Route URL"
+msgstr "Route URL"
+
+msgid "Wildcard path"
+msgstr "Wildcard path"
+
+msgid "Query Params"
+msgstr "Query Params"
+
+msgid "Body of request"
+msgstr "Body of request"
+
+msgid "Body to pass to route"
+msgstr "Body to pass to route"
+
+msgid "Use valid {{type}} for this field"
+msgstr "Use valid {{type}} for this field"
 
 msgid "Authorities"
 msgstr "Authorities"
@@ -23,26 +59,38 @@ msgstr "Clear"
 msgid "No authority found"
 msgstr "No authority found"
 
-msgid "Headers"
-msgstr "Headers"
+msgid "Actions"
+msgstr "Actions"
 
-msgid "Static headers to add to the route"
-msgstr "Static headers to add to the route"
+msgid "Remove {{name}}"
+msgstr "Remove {{name}}"
 
-msgid "Header name"
-msgstr "Header name"
-
-msgid "Header value"
-msgstr "Header value"
-
-msgid "Remove Header"
-msgstr "Remove Header"
+msgid "Update"
+msgstr "Update"
 
 msgid "Add"
 msgstr "Add"
 
-msgid "Authentication Scheme"
-msgstr "Authentication Scheme"
+msgid "Authentication scheme"
+msgstr "Authentication scheme"
+
+msgid "None"
+msgstr "None"
+
+msgid "Basic"
+msgstr "Basic"
+
+msgid "API token"
+msgstr "API token"
+
+msgid "API headers"
+msgstr "API headers"
+
+msgid "API query parameters"
+msgstr "API query parameters"
+
+msgid "OAuth2 client credentials"
+msgstr "OAuth2 client credentials"
 
 msgid "Username"
 msgstr "Username"
@@ -53,11 +101,32 @@ msgstr "Password"
 msgid "Token"
 msgstr "Token"
 
+msgid "Headers carrying credentials, sent to the upstream with every request"
+msgstr "Headers carrying credentials, sent to the upstream with every request"
+
+msgid "Auth header name"
+msgstr "Auth header name"
+
+msgid "Secret value"
+msgstr "Secret value"
+
+msgid "No authentication headers yet"
+msgstr "No authentication headers yet"
+
+msgid "Query parameters carrying credentials, added to every upstream request"
+msgstr "Query parameters carrying credentials, added to every upstream request"
+
+msgid "Parameter name"
+msgstr "Parameter name"
+
+msgid "No authentication query parameters yet"
+msgstr "No authentication query parameters yet"
+
 msgid "Client ID"
 msgstr "Client ID"
 
-msgid "Client Secret"
-msgstr "Client Secret"
+msgid "Client secret"
+msgstr "Client secret"
 
 msgid "Token URI"
 msgstr "Token URI"
@@ -74,6 +143,9 @@ msgstr "Edit route: {{name}}"
 msgid "Create route"
 msgstr "Create route"
 
+msgid "Route details"
+msgstr "Route details"
+
 msgid ""
 "A unique code for the route, which can be used as the URL segment to run "
 "the route, e.g. /api/routes/my-route/run"
@@ -84,17 +156,11 @@ msgstr ""
 msgid "e.g. my-route"
 msgstr "e.g. my-route"
 
-msgid "Route code"
-msgstr "Route code"
-
 msgid "A unique, human-readable name for the route"
 msgstr "A unique, human-readable name for the route"
 
 msgid "e.g. My Route"
 msgstr "e.g. My Route"
-
-msgid "Route Name"
-msgstr "Route Name"
 
 msgid "e.g. https://postman-echo.com/get"
 msgstr "e.g. https://postman-echo.com/get"
@@ -102,11 +168,36 @@ msgstr "e.g. https://postman-echo.com/get"
 msgid "URL for route destination"
 msgstr "URL for route destination"
 
+msgid "Authentication"
+msgstr "Authentication"
+
+msgid "How DHIS2 authenticates with the upstream service"
+msgstr "How DHIS2 authenticates with the upstream service"
+
+msgid "Access"
+msgstr "Access"
+
+msgid "Request headers"
+msgstr "Request headers"
+
+msgid ""
+"Static headers added to every request sent to the upstream. Use the "
+"Authentication section for credentials."
+msgstr ""
+"Static headers added to every request sent to the upstream. Use the "
+"Authentication section for credentials."
+
+msgid "Header name"
+msgstr "Header name"
+
+msgid "Header value"
+msgstr "Header value"
+
+msgid "No request headers"
+msgstr "No request headers"
+
 msgid "Save Route"
 msgstr "Save Route"
-
-msgid "Cancel"
-msgstr "Cancel"
 
 msgid ""
 "Enter a valid URL, for example http://localhost:5000/path or "
@@ -157,9 +248,6 @@ msgstr "Name"
 msgid "URL"
 msgstr "URL"
 
-msgid "Authentication"
-msgstr "Authentication"
-
 msgid "No routes configured yet."
 msgstr "No routes configured yet."
 
@@ -174,30 +262,3 @@ msgstr "Test route"
 
 msgid "Edit route"
 msgstr "Edit route"
-
-msgid "Failed to invoke route: {{error}}"
-msgstr "Failed to invoke route: {{error}}"
-
-msgid "Route invoked successfully"
-msgstr "Route invoked successfully"
-
-msgid "Test Route"
-msgstr "Test Route"
-
-msgid "Route URL"
-msgstr "Route URL"
-
-msgid "Wildcard path"
-msgstr "Wildcard path"
-
-msgid "Query Params"
-msgstr "Query Params"
-
-msgid "Body of request"
-msgstr "Body of request"
-
-msgid "Body to pass to route"
-msgstr "Body to pass to route"
-
-msgid "Use valid {{type}} for this field"
-msgstr "Use valid {{type}} for this field"

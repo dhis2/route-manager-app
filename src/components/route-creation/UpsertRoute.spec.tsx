@@ -208,7 +208,7 @@ describe('Creating a route', () => {
         await user.click(
             within(getByTestId('select-authentication')).getByText('None')
         )
-        await user.click(getByText('API Token'))
+        await user.click(getByText('API token'))
 
         await user.type(
             getByTestId('input-auth-token').querySelector('[type="password"]'),
@@ -249,7 +249,7 @@ describe('Creating a route', () => {
         await user.click(
             within(authSelect).getByTestId('dhis2-uicore-select-input')
         )
-        expect(queryByText('OAuth2 Client Credentials')).not.toBeInTheDocument()
+        expect(queryByText('OAuth2 client credentials')).not.toBeInTheDocument()
     })
 
     it('should send the correct data (oauth2 client credentials authentication) on DHIS2 2.42+', async () => {
@@ -286,7 +286,7 @@ describe('Creating a route', () => {
         await user.click(
             within(getByTestId('select-authentication')).getByText('None')
         )
-        await user.click(getByText('OAuth2 Client Credentials'))
+        await user.click(getByText('OAuth2 client credentials'))
 
         await user.type(
             within(getByTestId('input-auth-client-id')).getByRole('textbox'),
@@ -429,6 +429,135 @@ describe('Creating a route', () => {
             'X-HEADER-1': 'value-1-updated',
             'X-HEADER-2': 'value-2',
         })
+    })
+
+    const fillRequiredFields = async (
+        user: ReturnType<typeof userEvent.setup>,
+        getByTestId: (id: string) => HTMLElement
+    ) => {
+        await user.type(
+            getByTestId('input-code').querySelector('input'),
+            'code-1'
+        )
+        await user.type(
+            getByTestId('input-name').querySelector('input'),
+            'name-1'
+        )
+        await user.type(
+            getByTestId('input-url').querySelector('input'),
+            'https://postman-echo.com/get'
+        )
+    }
+
+    const mockServerVersion = (minor: number, patch?: number) =>
+        jest.mocked(useConfig).mockReturnValue({
+            baseUrl: 'http://localhost:8080',
+            apiVersion: minor,
+            serverVersion: { major: 2, minor, patch, full: `2.${minor}` },
+        } as ReturnType<typeof useConfig>)
+
+    it('should NOT show header/query auth options on servers without support', async () => {
+        mockServerVersion(41, 0)
+        const { getByTestId, queryByText } = render(
+            <TestComponentWithRouter
+                path="/create-route"
+                customData={{ authorities: [] }}
+            >
+                <UpsertRoute />
+            </TestComponentWithRouter>
+        )
+        const user = userEvent.setup()
+        await user.click(
+            within(getByTestId('select-authentication')).getByText('None')
+        )
+        await user.click(
+            within(getByTestId('select-authentication')).getByTestId(
+                'dhis2-uicore-select-input'
+            )
+        )
+        expect(queryByText('API headers')).not.toBeInTheDocument()
+        expect(queryByText('API query parameters')).not.toBeInTheDocument()
+    })
+
+    it.each([
+        {
+            segment: 'API headers',
+            testId: 'auth-headers',
+            scheme: 'api-headers',
+            field: 'headers',
+        },
+        {
+            segment: 'API query parameters',
+            testId: 'auth-query-params',
+            scheme: 'api-query-params',
+            field: 'queryParams',
+        },
+    ])(
+        'should send the correct data ($segment authentication)',
+        async ({ segment, testId, scheme, field }) => {
+            mockServerVersion(41, 4)
+            const { getByTestId, getByText, getByRole } = render(
+                <TestComponentWithRouter
+                    path="/create-route"
+                    customData={{ authorities: [] }}
+                >
+                    <UpsertRoute />
+                </TestComponentWithRouter>
+            )
+            const user = userEvent.setup()
+            await fillRequiredFields(user, getByTestId)
+
+            await user.click(
+                within(getByTestId('select-authentication')).getByText('None')
+            )
+            await user.click(getByText(segment))
+
+            await user.type(
+                getByTestId(`${testId}-name`).querySelector('input'),
+                'X-API-KEY'
+            )
+            await user.type(
+                getByTestId(`${testId}-value`).querySelector('input'),
+                's3cret'
+            )
+            await user.click(getByTestId(`${testId}-add`))
+
+            // value is masked in the table
+            expect(
+                within(getByTestId(`${testId}-table`)).getByText('••••••••')
+            ).toBeInTheDocument()
+
+            await user.click(getByRole('button', { name: 'Save Route' }))
+
+            expect(mutateSpy).toHaveBeenCalledTimes(1)
+            expect(mutateSpy.mock.calls[0][0].data.auth).toEqual({
+                type: scheme,
+                [field]: { 'X-API-KEY': 's3cret' },
+            })
+        }
+    )
+
+    it('should show the update label when re-entering an existing header', async () => {
+        const { getByTestId } = render(
+            <TestComponentWithRouter
+                path="/create-route"
+                customData={{ authorities: [] }}
+            >
+                <UpsertRoute />
+            </TestComponentWithRouter>
+        )
+        const user = userEvent.setup()
+        const name = getByTestId('route-headers-name').querySelector('input')
+        const value = getByTestId('route-headers-value').querySelector('input')
+        const add = getByTestId('route-headers-add')
+
+        await user.type(name, 'X-HEADER-1')
+        await user.type(value, 'value-1')
+        expect(add).toHaveTextContent('Add')
+        await user.click(add)
+
+        await user.type(name, 'X-HEADER-1')
+        expect(add).toHaveTextContent('Update')
     })
 
     it('should show a user-friendly error from the backend if one exists', async () => {

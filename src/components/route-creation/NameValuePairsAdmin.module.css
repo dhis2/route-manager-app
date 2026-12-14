@@ -1,0 +1,38 @@
+.addNameValuePair {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: var(--spacers-dp8);
+    align-items: center;
+}
+
+.nameValueTable {
+    width: 100%;
+    margin-bottom: var(--spacers-dp8);
+}
+
+.nameCell {
+    font-family: Menlo, Consolas, monospace;
+    font-size: 13px;
+    word-break: break-all;
+}
+
+.actionCell {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.emptyText {
+    margin: 0 0 var(--spacers-dp8);
+    font-size: 13px;
+    color: var(--colors-grey600);
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
