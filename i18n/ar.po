@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-03-13T10:26:42.396Z\n"
+"POT-Creation-Date: 2026-12-14T07:34:41.444Z\n"
 "PO-Revision-Date: 2026-10-07 21:16+0000\n"
 "Last-Translator: James Poijo <waheedmagienology94@gmail.com>, 2026\n"
 "Language-Team: Arabic (https://app.transifex.com/hisp-uio/teams/100509/ar/)\n"
@@ -17,6 +17,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Failed to invoke route: {{error}}"
+msgstr ""
+
+msgid "Route invoked successfully"
+msgstr "تم استدعاء المسار بنجاح"
+
+msgid "Test Route"
+msgstr "اختبار المسار"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Route code"
+msgstr ""
+
+msgid "Route Name"
+msgstr ""
+
+msgid "Route URL"
+msgstr "عنوان المسار"
+
+msgid "Wildcard path"
+msgstr "مسار أحرف البدل"
+
+msgid "Query Params"
+msgstr "معلمات الاستعلام"
+
+msgid "Body of request"
+msgstr "نص الطلب"
+
+msgid "Body to pass to route"
+msgstr "محتوى الطلب المراد تمريره إلى المسار"
+
+msgid "Use valid {{type}} for this field"
+msgstr ""
 
 msgid "Authorities"
 msgstr "الصلاحيات"
@@ -33,26 +69,38 @@ msgstr "مسح"
 msgid "No authority found"
 msgstr "لم يتم العثور على أي صلاحيات"
 
-msgid "Headers"
-msgstr "الترويسات"
+msgid "Actions"
+msgstr ""
 
-msgid "Static headers to add to the route"
-msgstr "ترويسات ثابتة لإضافتها إلى المسار"
+msgid "Remove {{name}}"
+msgstr ""
 
-msgid "Header name"
-msgstr "اسم الترويسة"
-
-msgid "Header value"
-msgstr "قيمة الترويسة"
-
-msgid "Remove Header"
-msgstr "إزالة الترويسة"
+msgid "Update"
+msgstr ""
 
 msgid "Add"
 msgstr "إضافة"
 
-msgid "Authentication Scheme"
-msgstr "مخطط المصادقة"
+msgid "Authentication scheme"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Basic"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid "API headers"
+msgstr ""
+
+msgid "API query parameters"
+msgstr ""
+
+msgid "OAuth2 client credentials"
+msgstr ""
 
 msgid "Username"
 msgstr "اسم المستخدم"
@@ -63,11 +111,32 @@ msgstr "كلمة المرور"
 msgid "Token"
 msgstr "الرمز المميز"
 
+msgid "Headers carrying credentials, sent to the upstream with every request"
+msgstr ""
+
+msgid "Auth header name"
+msgstr ""
+
+msgid "Secret value"
+msgstr ""
+
+msgid "No authentication headers yet"
+msgstr ""
+
+msgid "Query parameters carrying credentials, added to every upstream request"
+msgstr ""
+
+msgid "Parameter name"
+msgstr ""
+
+msgid "No authentication query parameters yet"
+msgstr ""
+
 msgid "Client ID"
 msgstr "معرف العميل"
 
-msgid "Client Secret"
-msgstr "كلمة سر العميل"
+msgid "Client secret"
+msgstr ""
 
 msgid "Token URI"
 msgstr ""
@@ -84,6 +153,9 @@ msgstr ""
 msgid "Create route"
 msgstr ""
 
+msgid "Route details"
+msgstr ""
+
 msgid ""
 "A unique code for the route, which can be used as the URL segment to run the"
 " route, e.g. /api/routes/my-route/run"
@@ -92,16 +164,10 @@ msgstr ""
 msgid "e.g. my-route"
 msgstr ""
 
-msgid "Route code"
-msgstr ""
-
 msgid "A unique, human-readable name for the route"
 msgstr ""
 
 msgid "e.g. My Route"
-msgstr ""
-
-msgid "Route Name"
 msgstr ""
 
 msgid "e.g. https://postman-echo.com/get"
@@ -110,11 +176,34 @@ msgstr ""
 msgid "URL for route destination"
 msgstr ""
 
-msgid "Save Route"
+msgid "Authentication"
 msgstr ""
 
-msgid "Cancel"
-msgstr "إلغاء"
+msgid "How DHIS2 authenticates with the upstream service"
+msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Request headers"
+msgstr ""
+
+msgid ""
+"Static headers added to every request sent to the upstream. Use the "
+"Authentication section for credentials."
+msgstr ""
+
+msgid "Header name"
+msgstr "اسم الترويسة"
+
+msgid "Header value"
+msgstr "قيمة الترويسة"
+
+msgid "No request headers"
+msgstr ""
+
+msgid "Save Route"
+msgstr ""
 
 msgid ""
 "Enter a valid URL, for example http://localhost:5000/path or "
@@ -163,9 +252,6 @@ msgstr "الإسم"
 msgid "URL"
 msgstr "عنوان URL"
 
-msgid "Authentication"
-msgstr ""
-
 msgid "No routes configured yet."
 msgstr ""
 
@@ -182,30 +268,3 @@ msgid "Edit route"
 msgstr ""
 " \n"
 "تعديل المسار"
-
-msgid "Failed to invoke route: {{error}}"
-msgstr ""
-
-msgid "Route invoked successfully"
-msgstr "تم استدعاء المسار بنجاح"
-
-msgid "Test Route"
-msgstr "اختبار المسار"
-
-msgid "Route URL"
-msgstr "عنوان المسار"
-
-msgid "Wildcard path"
-msgstr "مسار أحرف البدل"
-
-msgid "Query Params"
-msgstr "معلمات الاستعلام"
-
-msgid "Body of request"
-msgstr "نص الطلب"
-
-msgid "Body to pass to route"
-msgstr "محتوى الطلب المراد تمريره إلى المسار"
-
-msgid "Use valid {{type}} for this field"
-msgstr ""
