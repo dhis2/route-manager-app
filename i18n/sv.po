@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-03-13T10:26:42.396Z\n"
+"POT-Creation-Date: 2026-12-14T07:34:41.444Z\n"
 "PO-Revision-Date: 2026-10-07 21:16+0000\n"
 "Last-Translator: Philip Larsen Donnelly, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/hisp-uio/teams/100509/sv/)\n"
@@ -13,6 +13,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Failed to invoke route: {{error}}"
+msgstr ""
+
+msgid "Route invoked successfully"
+msgstr ""
+
+msgid "Test Route"
+msgstr ""
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Route code"
+msgstr ""
+
+msgid "Route Name"
+msgstr ""
+
+msgid "Route URL"
+msgstr ""
+
+msgid "Wildcard path"
+msgstr ""
+
+msgid "Query Params"
+msgstr ""
+
+msgid "Body of request"
+msgstr ""
+
+msgid "Body to pass to route"
+msgstr ""
+
+msgid "Use valid {{type}} for this field"
+msgstr ""
 
 msgid "Authorities"
 msgstr "Behörigheter"
@@ -29,25 +65,37 @@ msgstr "Klar"
 msgid "No authority found"
 msgstr ""
 
-msgid "Headers"
+msgid "Actions"
 msgstr ""
 
-msgid "Static headers to add to the route"
+msgid "Remove {{name}}"
 msgstr ""
 
-msgid "Header name"
-msgstr ""
-
-msgid "Header value"
-msgstr ""
-
-msgid "Remove Header"
-msgstr ""
+msgid "Update"
+msgstr "Uppdatera"
 
 msgid "Add"
 msgstr "Lägg till"
 
-msgid "Authentication Scheme"
+msgid "Authentication scheme"
+msgstr ""
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Basic"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid "API headers"
+msgstr ""
+
+msgid "API query parameters"
+msgstr ""
+
+msgid "OAuth2 client credentials"
 msgstr ""
 
 msgid "Username"
@@ -59,10 +107,31 @@ msgstr "Lösenord"
 msgid "Token"
 msgstr ""
 
+msgid "Headers carrying credentials, sent to the upstream with every request"
+msgstr ""
+
+msgid "Auth header name"
+msgstr ""
+
+msgid "Secret value"
+msgstr ""
+
+msgid "No authentication headers yet"
+msgstr ""
+
+msgid "Query parameters carrying credentials, added to every upstream request"
+msgstr ""
+
+msgid "Parameter name"
+msgstr ""
+
+msgid "No authentication query parameters yet"
+msgstr ""
+
 msgid "Client ID"
 msgstr ""
 
-msgid "Client Secret"
+msgid "Client secret"
 msgstr ""
 
 msgid "Token URI"
@@ -80,6 +149,9 @@ msgstr ""
 msgid "Create route"
 msgstr ""
 
+msgid "Route details"
+msgstr ""
+
 msgid ""
 "A unique code for the route, which can be used as the URL segment to run the"
 " route, e.g. /api/routes/my-route/run"
@@ -88,16 +160,10 @@ msgstr ""
 msgid "e.g. my-route"
 msgstr ""
 
-msgid "Route code"
-msgstr ""
-
 msgid "A unique, human-readable name for the route"
 msgstr ""
 
 msgid "e.g. My Route"
-msgstr ""
-
-msgid "Route Name"
 msgstr ""
 
 msgid "e.g. https://postman-echo.com/get"
@@ -106,11 +172,34 @@ msgstr ""
 msgid "URL for route destination"
 msgstr ""
 
-msgid "Save Route"
+msgid "Authentication"
 msgstr ""
 
-msgid "Cancel"
-msgstr "Avbryt"
+msgid "How DHIS2 authenticates with the upstream service"
+msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Request headers"
+msgstr ""
+
+msgid ""
+"Static headers added to every request sent to the upstream. Use the "
+"Authentication section for credentials."
+msgstr ""
+
+msgid "Header name"
+msgstr ""
+
+msgid "Header value"
+msgstr ""
+
+msgid "No request headers"
+msgstr ""
+
+msgid "Save Route"
+msgstr ""
 
 msgid ""
 "Enter a valid URL, for example http://localhost:5000/path or "
@@ -159,9 +248,6 @@ msgstr "Namn"
 msgid "URL"
 msgstr ""
 
-msgid "Authentication"
-msgstr ""
-
 msgid "No routes configured yet."
 msgstr ""
 
@@ -175,31 +261,4 @@ msgid "Test route"
 msgstr ""
 
 msgid "Edit route"
-msgstr ""
-
-msgid "Failed to invoke route: {{error}}"
-msgstr ""
-
-msgid "Route invoked successfully"
-msgstr ""
-
-msgid "Test Route"
-msgstr ""
-
-msgid "Route URL"
-msgstr ""
-
-msgid "Wildcard path"
-msgstr ""
-
-msgid "Query Params"
-msgstr ""
-
-msgid "Body of request"
-msgstr ""
-
-msgid "Body to pass to route"
-msgstr ""
-
-msgid "Use valid {{type}} for this field"
 msgstr ""

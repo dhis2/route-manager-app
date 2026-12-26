@@ -86,7 +86,7 @@ msgid "None"
 msgstr "Ingen"
 
 msgid "Basic"
-msgstr ""
+msgstr "Grunnleggende"
 
 msgid "API token"
 msgstr ""

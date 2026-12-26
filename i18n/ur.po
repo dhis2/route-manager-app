@@ -85,7 +85,7 @@ msgid "None"
 msgstr "کوئی نہں"
 
 msgid "Basic"
-msgstr ""
+msgstr "بنیادی"
 
 msgid "API token"
 msgstr ""

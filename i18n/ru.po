@@ -87,7 +87,7 @@ msgid "None"
 msgstr "Никому"
 
 msgid "Basic"
-msgstr ""
+msgstr "Базовый"
 
 msgid "API token"
 msgstr ""

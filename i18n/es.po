@@ -1,17 +1,18 @@
 # Translators:
-# Philip Larsen Donnelly, 2026
 # Gabriela Rodriguez <grodriguezcoronado@gmail.com>, 2026
 # Prabhjot Singh, 2026
 # Milagros Rodríguez, 2026
-# Viktor Varland <viktor@dhis2.org>, 2026
 # Andres Miguel Rubio, 2026
+# Philip Larsen Donnelly, 2026
+# Viktor Varland <viktor@dhis2.org>, 2026
+# Janeth Cruz, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
 "POT-Creation-Date: 2026-12-14T07:34:41.444Z\n"
 "PO-Revision-Date: 2026-10-07 21:16+0000\n"
-"Last-Translator: Andres Miguel Rubio, 2026\n"
+"Last-Translator: Janeth Cruz, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/hisp-uio/teams/100509/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -71,13 +72,13 @@ msgid "No authority found"
 msgstr ""
 
 msgid "Actions"
-msgstr ""
+msgstr "Acciones"
 
 msgid "Remove {{name}}"
 msgstr ""
 
 msgid "Update"
-msgstr ""
+msgstr "Actualizar"
 
 msgid "Add"
 msgstr "Añadir"
@@ -86,10 +87,10 @@ msgid "Authentication scheme"
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "Ninguno"
 
 msgid "Basic"
-msgstr ""
+msgstr "Básico"
 
 msgid "API token"
 msgstr ""
@@ -184,7 +185,7 @@ msgid "How DHIS2 authenticates with the upstream service"
 msgstr ""
 
 msgid "Access"
-msgstr ""
+msgstr "Acceso"
 
 msgid "Request headers"
 msgstr ""

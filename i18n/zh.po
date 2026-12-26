@@ -1,14 +1,14 @@
 # Translators:
 # Viktor Varland <viktor@dhis2.org>, 2026
+# Andres Miguel Rubio, 2026
 # Philip Larsen Donnelly, 2026
 # 晓东 林 <13981924470@126.com>, 2026
-# Andres Miguel Rubio, 2026
 # easylin <lin_xd@126.com>, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-03-13T10:26:42.396Z\n"
+"POT-Creation-Date: 2026-12-14T07:34:41.444Z\n"
 "PO-Revision-Date: 2026-10-07 21:16+0000\n"
 "Last-Translator: easylin <lin_xd@126.com>, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/hisp-uio/teams/100509/zh/)\n"
@@ -17,6 +17,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: zh\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Failed to invoke route: {{error}}"
+msgstr "调用路由失败：{{error}}"
+
+msgid "Route invoked successfully"
+msgstr "路由调用成功"
+
+msgid "Test Route"
+msgstr "测试路线"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Route code"
+msgstr "路线代码"
+
+msgid "Route Name"
+msgstr "路线名称"
+
+msgid "Route URL"
+msgstr "路由 URL"
+
+msgid "Wildcard path"
+msgstr "通配符路径"
+
+msgid "Query Params"
+msgstr "查询参数"
+
+msgid "Body of request"
+msgstr "请求正文"
+
+msgid "Body to pass to route"
+msgstr "要传递给路线的正文"
+
+msgid "Use valid {{type}} for this field"
+msgstr "此字段请使用有效的{{type}} "
 
 msgid "Authorities"
 msgstr "授权"
@@ -33,26 +69,38 @@ msgstr "清除"
 msgid "No authority found"
 msgstr "未找到权限"
 
-msgid "Headers"
-msgstr "标题"
+msgid "Actions"
+msgstr "行动"
 
-msgid "Static headers to add to the route"
-msgstr "要添加到路由中的静态标头"
+msgid "Remove {{name}}"
+msgstr "删除{{name}}"
 
-msgid "Header name"
-msgstr "标题名称"
-
-msgid "Header value"
-msgstr "标题值"
-
-msgid "Remove Header"
-msgstr "删除标题"
+msgid "Update"
+msgstr "更新"
 
 msgid "Add"
 msgstr "添加"
 
-msgid "Authentication Scheme"
-msgstr "身份验证方案"
+msgid "Authentication scheme"
+msgstr "认证方案"
+
+msgid "None"
+msgstr "None"
+
+msgid "Basic"
+msgstr "基本"
+
+msgid "API token"
+msgstr "API 令牌"
+
+msgid "API headers"
+msgstr "API 标头"
+
+msgid "API query parameters"
+msgstr "API 查询参数"
+
+msgid "OAuth2 client credentials"
+msgstr "OAuth2 客户端凭据"
 
 msgid "Username"
 msgstr "用户名"
@@ -63,11 +111,32 @@ msgstr "口令"
 msgid "Token"
 msgstr "代币"
 
+msgid "Headers carrying credentials, sent to the upstream with every request"
+msgstr "随每次请求一起发送给上游的、包含凭据的请求头"
+
+msgid "Auth header name"
+msgstr "Auth 标头名称"
+
+msgid "Secret value"
+msgstr "秘密值"
+
+msgid "No authentication headers yet"
+msgstr "尚未包含身份验证头"
+
+msgid "Query parameters carrying credentials, added to every upstream request"
+msgstr "携带凭据的查询参数，已添加到每个上游请求中"
+
+msgid "Parameter name"
+msgstr "参数名称"
+
+msgid "No authentication query parameters yet"
+msgstr "目前尚无身份验证查询参数"
+
 msgid "Client ID"
 msgstr "客户ID"
 
-msgid "Client Secret"
-msgstr "客户密钥"
+msgid "Client secret"
+msgstr "客户端密钥"
 
 msgid "Token URI"
 msgstr "令牌 URI"
@@ -84,6 +153,9 @@ msgstr "编辑路线：{{name}}"
 msgid "Create route"
 msgstr "创建路线"
 
+msgid "Route details"
+msgstr "路线详情"
+
 msgid ""
 "A unique code for the route, which can be used as the URL segment to run the"
 " route, e.g. /api/routes/my-route/run"
@@ -92,17 +164,11 @@ msgstr "该路由的唯一代码，可作为 URL 片段用于运行该路由，�
 msgid "e.g. my-route"
 msgstr "例如：my-route"
 
-msgid "Route code"
-msgstr "路线代码"
-
 msgid "A unique, human-readable name for the route"
 msgstr "该路由的一个唯一且易于理解的名称"
 
 msgid "e.g. My Route"
 msgstr "例如：我的路线"
-
-msgid "Route Name"
-msgstr "路线名称"
 
 msgid "e.g. https://postman-echo.com/get"
 msgstr "例如：https://postman-echo.com/get"
@@ -110,11 +176,34 @@ msgstr "例如：https://postman-echo.com/get"
 msgid "URL for route destination"
 msgstr "路由目标的 URL"
 
+msgid "Authentication"
+msgstr "身份验证"
+
+msgid "How DHIS2 authenticates with the upstream service"
+msgstr "DHIS2 如何与上游服务进行身份验证"
+
+msgid "Access"
+msgstr "访问权限"
+
+msgid "Request headers"
+msgstr "请求头"
+
+msgid ""
+"Static headers added to every request sent to the upstream. Use the "
+"Authentication section for credentials."
+msgstr "向上游发送的每个请求中都会添加静态头。请在“身份验证”部分填写凭据。"
+
+msgid "Header name"
+msgstr "标题名称"
+
+msgid "Header value"
+msgstr "标题值"
+
+msgid "No request headers"
+msgstr "没有请求头"
+
 msgid "Save Route"
 msgstr "保存路线"
-
-msgid "Cancel"
-msgstr "取消"
 
 msgid ""
 "Enter a valid URL, for example http://localhost:5000/path or "
@@ -163,9 +252,6 @@ msgstr "名称"
 msgid "URL"
 msgstr "URL"
 
-msgid "Authentication"
-msgstr "身份验证"
-
 msgid "No routes configured yet."
 msgstr "尚未配置任何路线。"
 
@@ -180,30 +266,3 @@ msgstr "测试路线"
 
 msgid "Edit route"
 msgstr "编辑路线"
-
-msgid "Failed to invoke route: {{error}}"
-msgstr "调用路由失败：{{error}}"
-
-msgid "Route invoked successfully"
-msgstr "路由调用成功"
-
-msgid "Test Route"
-msgstr "测试路线"
-
-msgid "Route URL"
-msgstr "路由 URL"
-
-msgid "Wildcard path"
-msgstr "通配符路径"
-
-msgid "Query Params"
-msgstr "查询参数"
-
-msgid "Body of request"
-msgstr "请求正文"
-
-msgid "Body to pass to route"
-msgstr "要传递给路线的正文"
-
-msgid "Use valid {{type}} for this field"
-msgstr "此字段请使用有效的{{type}} "
